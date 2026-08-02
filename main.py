@@ -217,7 +217,7 @@ async def create_review(
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ):
     if not check_auth(authorization):
-        return error_response(401, "unauthorized", "Missing or invalid bearer token")
+        return error_response(401, "unauthorized", "Access denied - a valid beare token is required for this endpoint")
 
     if not check_rate_limit():
         return error_response(
@@ -290,7 +290,7 @@ async def create_review(
 @app.get("/v1/reviews/{job_id}")
 def get_review(job_id: str, authorization: str | None = Header(default=None)):
     if not check_auth(authorization):
-        return error_response(401, "unauthorized", "Missing or invalid bearer token")
+        return error_response(401, "unauthorized", "Access denied - a valid bearer token is required for this endpoint")
 
     job = jobs.get(job_id)
     if not job:
@@ -311,7 +311,7 @@ def get_review(job_id: str, authorization: str | None = Header(default=None)):
 @app.get("/v1/reviews/{job_id}/stream")
 def stream_review(job_id: str, authorization: str | None = Header(default=None)):
     if not check_auth(authorization):
-        return error_response(401, "unauthorized", "Missing or invalid bearer token")
+        return error_response(401, "unauthorized", "Access denied - a valid bearer token is required for this endpoint")
 
     job = jobs.get(job_id)
     if not job:
